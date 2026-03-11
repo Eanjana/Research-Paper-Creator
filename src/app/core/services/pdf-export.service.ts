@@ -8,7 +8,7 @@ import { ResearchPaper } from '../../features/paper/models/research-paper.interf
 
 /**
  * @description Export ResearchPaper to a print-ready PDF using jsPDF + html2canvas.
- * @author
+ * @author Anjana E
  * @date 11-03-2026
  */
 @Injectable({ providedIn: 'root' })
@@ -30,7 +30,7 @@ export class PdfExportService {
 
   /**
    * @description Export a paper to PDF (A4), auto-paginated, with page numbers.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   async exportToPdf(paper: ResearchPaper): Promise<void> {
@@ -93,7 +93,7 @@ export class PdfExportService {
 
   /**
    * @description Create a hidden DOM container with formatted paper HTML.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   private buildHiddenPaperContainer(paper: ResearchPaper): HTMLDivElement {
@@ -114,7 +114,7 @@ export class PdfExportService {
 
   /**
    * @description Build the printable HTML structure for the PDF.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   private buildPaperHtml(paper: ResearchPaper): string {
@@ -168,7 +168,7 @@ export class PdfExportService {
 
   /**
    * @description Add page numbers to the PDF (bottom-right).
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   private addPageNumbers(pdf: jsPDF, totalPages: number, margin: number): void {
@@ -187,7 +187,7 @@ export class PdfExportService {
 
   /**
    * @description Build a safe filename using paper title + yyyy-mm-dd.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   private buildFileName(title: string): string {
@@ -208,7 +208,7 @@ export class PdfExportService {
 
   /**
    * @description Escape HTML to safely render user content in the export DOM.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   private escapeHtml(value: string): string {

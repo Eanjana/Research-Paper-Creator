@@ -4,7 +4,7 @@ import { ResearchPaper } from '../../features/paper/models/research-paper.interf
 
 /**
  * @description localStorage persistence for papers.
- * @author
+ * @author Anjana E
  * @date 11-03-2026
  */
 @Injectable({ providedIn: 'root' })
@@ -14,21 +14,21 @@ export class PaperStorageService {
 
   /**
    * @description Internal writable papers list.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   private readonly _papers = signal<ResearchPaper[]>([]);
 
   /**
    * @description Public readonly papers list.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   readonly papers = this._papers.asReadonly();
 
   /**
    * @description Currently selected paper (or null).
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   private readonly _currentPaper = signal<ResearchPaper | null>(null);
@@ -37,14 +37,14 @@ export class PaperStorageService {
 
   /**
    * @description Count of all saved papers.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   readonly paperCount = computed<number>(() => this._papers().length);
 
   /**
    * @description Count of papers still in draft status.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   readonly draftCount = computed<number>(
@@ -57,7 +57,7 @@ export class PaperStorageService {
 
   /**
    * @description Load papers from localStorage into the signal.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   loadPapers(): void {
@@ -73,7 +73,7 @@ export class PaperStorageService {
 
   /**
    * @description Add a new paper and persist.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   addPaper(paper: ResearchPaper): void {
@@ -90,7 +90,7 @@ export class PaperStorageService {
 
   /**
    * @description Update an existing paper (by id) and persist.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   updatePaper(paper: ResearchPaper): void {
@@ -119,7 +119,7 @@ export class PaperStorageService {
 
   /**
    * @description Delete a paper by id and persist.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   deletePaper(id: string): void {
@@ -135,7 +135,7 @@ export class PaperStorageService {
 
   /**
    * @description Set the current paper by id (or null if not found).
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   setCurrentPaper(id: string): void {
@@ -145,7 +145,7 @@ export class PaperStorageService {
 
   /**
    * @description Persist papers to localStorage (safe no-throw).
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   private savePapers(): void {
@@ -158,7 +158,7 @@ export class PaperStorageService {
 
   /**
    * @description Read and validate papers from localStorage (safe no-throw).
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   private safeReadPapers(): ResearchPaper[] {
@@ -179,7 +179,7 @@ export class PaperStorageService {
 
   /**
    * @description Runtime type guard for ResearchPaper.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   private isResearchPaper(value: unknown): value is ResearchPaper {

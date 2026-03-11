@@ -3,7 +3,7 @@ import { effect, inject, Injectable, signal } from '@angular/core';
 
 /**
  * @description Theme state and persistence.
- * @author
+ * @author Anjana E
  * @date 11-03-2026
  */
 @Injectable({ providedIn: 'root' })
@@ -12,7 +12,7 @@ export class ThemeService {
 
   /**
    * @description Writable theme mode signal (light/dark).
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   readonly theme = signal<'light' | 'dark'>('light');
@@ -32,7 +32,7 @@ export class ThemeService {
 
   /**
    * @description Toggle theme between light and dark.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   toggleTheme(): void {
@@ -41,7 +41,7 @@ export class ThemeService {
 
   /**
    * @description Set theme to a specific mode.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   setTheme(theme: 'light' | 'dark'): void {
@@ -50,7 +50,7 @@ export class ThemeService {
 
   /**
    * @description Read stored theme from localStorage key `rp-theme`.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   private readStoredTheme(): 'light' | 'dark' | null {
@@ -67,7 +67,7 @@ export class ThemeService {
 
   /**
    * @description Persist theme to localStorage key `rp-theme`.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   private persistTheme(theme: 'light' | 'dark'): void {
@@ -80,7 +80,7 @@ export class ThemeService {
 
   /**
    * @description Apply theme to document root via `data-theme`.
-   * @author
+   * @author Anjana E
    * @date 11-03-2026
    */
   private applyThemeToDom(theme: 'light' | 'dark'): void {
