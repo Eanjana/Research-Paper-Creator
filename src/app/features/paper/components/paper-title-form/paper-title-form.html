@@ -1,0 +1,72 @@
+<form class="paper-title-form" [formGroup]="form" aria-label="Paper title and authors">
+  <div class="paper-title-form__field">
+    <label class="paper-title-form__label" for="paper-title-input">Title</label>
+    <input
+      id="paper-title-input"
+      class="paper-title-form__input"
+      type="text"
+      formControlName="title"
+      placeholder="Enter your research paper title"
+      aria-label="Paper title"
+    />
+    <div class="paper-title-form__meta">
+      <span class="paper-title-form__chars">{{ titleCharCount }} characters</span>
+      @if (titleCtrl.touched && titleCtrl.invalid) {
+        <span class="paper-title-form__error" aria-live="polite">
+          @if (titleCtrl.hasError('required')) {
+            Title is required.
+          } @else if (titleCtrl.hasError('minlength')) {
+            Title should be at least 10 characters.
+          }
+        </span>
+      }
+    </div>
+  </div>
+
+  <div class="paper-title-form__field">
+    <label class="paper-title-form__label" for="paper-institution-input">Institution</label>
+    <input
+      id="paper-institution-input"
+      class="paper-title-form__input"
+      type="text"
+      formControlName="institution"
+      placeholder="University / Organization"
+      aria-label="Institution"
+    />
+    @if (institutionCtrl.touched && institutionCtrl.invalid) {
+      <p class="paper-title-form__error" aria-live="polite">Institution is required.</p>
+    }
+  </div>
+
+  <div class="paper-title-form__field" aria-label="Authors">
+    <div class="paper-title-form__authors-head">
+      <label class="paper-title-form__label">Authors</label>
+      <button type="button" class="btn btn--ghost" (click)="addAuthor()" aria-label="Add author">
+        Add author
+      </button>
+    </div>
+
+    <div class="paper-title-form__authors">
+      @for (ctrl of authorsArray.controls; track $index) {
+        <div class="paper-title-form__author-row">
+          <input
+            class="paper-title-form__input"
+            type="text"
+            [formControl]="ctrl"
+            [attr.aria-label]="'Author ' + ($index + 1)"
+            placeholder="Author name"
+          />
+          <button
+            type="button"
+            class="btn btn--ghost btn--icon"
+            (click)="removeAuthor($index)"
+            [attr.aria-label]="'Remove author ' + ($index + 1)"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</form>
+

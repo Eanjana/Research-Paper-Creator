@@ -1,0 +1,40 @@
+<nav class="paper-stepper" aria-label="Paper steps">
+  <div class="paper-stepper__mobile" aria-label="Current step">
+    <span class="paper-stepper__mobile-text">
+      Step {{ safeCurrentStep() }} of {{ totalSteps() }}
+    </span>
+  </div>
+
+  <div class="paper-stepper__desktop">
+    <div class="paper-stepper__bar" aria-hidden="true">
+      <div class="paper-stepper__progress" [style.width.%]="progressPercent()"></div>
+    </div>
+
+    <ol class="paper-stepper__list" aria-label="Steps list">
+      @for (step of steps(); track step.index) {
+        <li class="paper-stepper__item">
+          <button
+            type="button"
+            class="paper-stepper__step"
+            [class.paper-stepper__step--active]="isActive(step.index)"
+            [class.paper-stepper__step--completed]="isCompleted(step.index)"
+            (click)="goToStep(step.index)"
+            [disabled]="!isCompleted(step.index)"
+            [attr.aria-current]="isActive(step.index) ? 'step' : null"
+            [attr.aria-label]="step.label"
+          >
+            <span class="paper-stepper__dot" aria-hidden="true">
+              @if (isCompleted(step.index)) {
+                <span class="paper-stepper__check" aria-hidden="true">✓</span>
+              } @else {
+                <span class="paper-stepper__dot-inner" aria-hidden="true"></span>
+              }
+            </span>
+            <span class="paper-stepper__label">{{ step.label }}</span>
+          </button>
+        </li>
+      }
+    </ol>
+  </div>
+</nav>
+

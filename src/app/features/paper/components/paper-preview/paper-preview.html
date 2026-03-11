@@ -1,0 +1,55 @@
+<section class="paper-preview" aria-label="Paper preview">
+  <div id="paper-preview-content" class="paper-preview__content">
+    <header class="paper-preview__header">
+      <h1 class="paper-preview__title">{{ paper().title }}</h1>
+      <div class="paper-preview__authors">{{ paper().authors.join(', ') }}</div>
+      <div class="paper-preview__institution">{{ paper().institution }}</div>
+      <hr class="paper-preview__divider" />
+    </header>
+
+    <section class="paper-preview__section" aria-label="Abstract">
+      <h2 class="paper-preview__heading">Abstract</h2>
+      <div class="paper-preview__body">{{ paper().abstract }}</div>
+    </section>
+
+    <section class="paper-preview__section" aria-label="Introduction">
+      <h2 class="paper-preview__heading">Introduction</h2>
+      <div class="paper-preview__body">{{ paper().introduction }}</div>
+    </section>
+
+    <section class="paper-preview__section" aria-label="Literature Review">
+      <h2 class="paper-preview__heading">Literature Review</h2>
+      <div class="paper-preview__body">{{ paper().literatureReview }}</div>
+    </section>
+
+    <section class="paper-preview__section" aria-label="Methodology">
+      <h2 class="paper-preview__heading">Methodology</h2>
+      <div class="paper-preview__body">{{ paper().methodology }}</div>
+    </section>
+
+    <section class="paper-preview__section" aria-label="Results">
+      <h2 class="paper-preview__heading">Results</h2>
+      <div class="paper-preview__body">{{ paper().results }}</div>
+    </section>
+
+    <section class="paper-preview__section" aria-label="Conclusion">
+      <h2 class="paper-preview__heading">Conclusion</h2>
+      <div class="paper-preview__body">{{ paper().conclusion }}</div>
+    </section>
+
+    <section class="paper-preview__section" aria-label="References">
+      <h2 class="paper-preview__heading">References</h2>
+
+      @if (paper().references.length === 0) {
+        <div class="paper-preview__body">No references added.</div>
+      } @else {
+        <ol class="paper-preview__refs" aria-label="Numbered references">
+          @for (ref of paper().references; track ref.id) {
+            <li class="paper-preview__ref">{{ ref.citationText }}</li>
+          }
+        </ol>
+      }
+    </section>
+  </div>
+</section>
+

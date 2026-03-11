@@ -1,0 +1,155 @@
+<main class="editor" aria-label="Editor page">
+  <header class="editor__topbar" aria-label="Editor top bar">
+    <div class="editor__topbar-left">
+      <h1 class="editor__title">Paper builder</h1>
+      <span
+        class="badge"
+        [class.badge--draft]="paper().status === 'draft'"
+        [class.badge--complete]="paper().status === 'complete'"
+        [attr.aria-label]="'Status: ' + paper().status"
+      >
+        {{ paper().status }}
+      </span>
+    </div>
+
+    <div class="editor__topbar-actions" aria-label="Editor actions">
+      <button type="button" class="btn btn--ghost" (click)="cancelEditing()" aria-label="Cancel and go home">
+        Cancel
+      </button>
+      <button type="button" class="btn btn--primary" (click)="saveDraft()" aria-label="Save draft">
+        Save Draft
+      </button>
+    </div>
+  </header>
+
+  <app-paper-stepper
+    class="editor__stepper"
+    [currentStep]="currentStep() + 1"
+    [totalSteps]="totalSteps"
+    [stepLabels]="stepLabels"
+    (stepChange)="onStepChange($event)"
+  />
+
+  <section class="editor__content" aria-label="Step content">
+    @switch (currentStep()) {
+      @case (0) {
+        <app-paper-title-form class="editor__panel" [paper]="paper()" (paperChange)="headerChanged($event)" />
+      }
+
+      @case (1) {
+        <app-section-editor
+          [sectionTitle]="'Abstract'"
+          [sectionDescription]="'Summarize your research problem, method, and key findings.'"
+          [minWords]="150"
+          [maxWords]="300"
+          [value]="paper().abstract"
+          (valueChange)="updateAbstract($event)"
+        />
+      }
+
+      @case (2) {
+        <app-section-editor
+          [sectionTitle]="'Introduction'"
+          [sectionDescription]="'Introduce the topic, background, and research objectives.'"
+          [minWords]="300"
+          [maxWords]="800"
+          [value]="paper().introduction"
+          (valueChange)="updateIntroduction($event)"
+        />
+      }
+
+      @case (3) {
+        <app-section-editor
+          [sectionTitle]="'Literature Review'"
+          [sectionDescription]="'Discuss related work and establish the research gap.'"
+          [minWords]="500"
+          [maxWords]="1500"
+          [value]="paper().literatureReview"
+          (valueChange)="updateLiteratureReview($event)"
+        />
+      }
+
+      @case (4) {
+        <app-section-editor
+          [sectionTitle]="'Methodology'"
+          [sectionDescription]="'Describe approach, data, tools, and evaluation.'"
+          [minWords]="400"
+          [maxWords]="1200"
+          [value]="paper().methodology"
+          (valueChange)="updateMethodology($event)"
+        />
+      }
+
+      @case (5) {
+        <app-section-editor
+          [sectionTitle]="'Results & Discussion'"
+          [sectionDescription]="'Present findings and interpret the results.'"
+          [minWords]="400"
+          [maxWords]="1500"
+          [value]="paper().results"
+          (valueChange)="updateResults($event)"
+        />
+      }
+
+      @case (6) {
+        <app-section-editor
+          [sectionTitle]="'Conclusion'"
+          [sectionDescription]="'Summarize contributions, limitations, and future work.'"
+          [minWords]="200"
+          [maxWords]="600"
+          [value]="paper().conclusion"
+          (valueChange)="updateConclusion($event)"
+        />
+      }
+
+      @case (7) {
+        <section class="editor__final" aria-label="References, preview, and export">
+          <app-reference-manager
+            [references]="paper().references"
+            (referencesChange)="updateReferences($event)"
+          />
+
+          <app-export-panel [paper]="paper()" />
+
+          <app-paper-preview [paper]="paper()" />
+        </section>
+      }
+    }
+  </section>
+
+  <footer class="editor__footer" aria-label="Step navigation">
+    <button
+      type="button"
+      class="btn btn--ghost"
+      (click)="back()"
+      [disabled]="!canGoBack()"
+      aria-label="Go to previous step"
+    >
+      Back
+    </button>
+
+    <div class="editor__footer-spacer" aria-hidden="true"></div>
+
+    @if (currentStep() === totalSteps - 1) {
+      <button
+        type="button"
+        class="btn btn--success"
+        (click)="goToHome()"
+        aria-label="Go to Home"
+      >
+        Go to Home
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="btn btn--primary"
+        (click)="next()"
+        [disabled]="!canGoNext()"
+        aria-label="Go to next step"
+      >
+        Next
+      </button>
+    }
+  </footer>
+</main>
+

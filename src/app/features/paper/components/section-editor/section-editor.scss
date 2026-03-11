@@ -1,0 +1,90 @@
+@use '../../../../../assets/scss/helpers/mixins' as m;
+@use '../../../../../assets/scss/helpers/variables' as v;
+
+.section-editor {
+  @include m.card-base;
+  padding: v.$sp-5;
+  display: grid;
+  gap: v.$sp-4;
+}
+
+.section-editor__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: v.$sp-4;
+}
+
+.section-editor__title {
+  margin: 0;
+  font-size: v.$fs-20;
+}
+
+.section-editor__description {
+  margin: v.$sp-2 0 0 0;
+  color: var(--clr-text-muted);
+}
+
+.section-editor__field {
+  display: grid;
+  gap: v.$sp-2;
+}
+
+.section-editor__label {
+  @include m.label-caps;
+}
+
+.section-editor__textarea {
+  @include m.input-base;
+  resize: none;
+  min-height: 180px;
+  font-family: var(--font-ui);
+  line-height: var(--lh-relaxed);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.section-editor__footer {
+  display: grid;
+  gap: v.$sp-2;
+}
+
+.section-editor__count {
+  font-size: v.$fs-14;
+  color: var(--clr-text-muted);
+
+  &--ok {
+    color: var(--clr-text-muted);
+  }
+
+  &--near {
+    color: var(--clr-warning);
+  }
+
+  &--over {
+    color: var(--clr-danger);
+    animation: pulse 900ms ease-in-out infinite;
+  }
+}
+
+.section-editor__count-range {
+  margin-left: v.$sp-2;
+}
+
+.section-editor__warnings {
+  display: grid;
+  gap: v.$sp-1;
+}
+
+.section-editor__warning {
+  margin: 0;
+  font-size: v.$fs-12;
+
+  &--min {
+    color: var(--clr-warning);
+  }
+
+  &--max {
+    color: var(--clr-danger);
+  }
+}
+

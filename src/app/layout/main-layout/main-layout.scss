@@ -1,0 +1,112 @@
+@use '../../../assets/scss/helpers/mixins' as m;
+@use '../../../assets/scss/helpers/variables' as v;
+
+.main-layout__header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--gradient-header);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.main-layout__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: v.$sp-4 v.$sp-6;
+  max-width: 1240px;
+  margin: 0 auto;
+
+  @include m.respond-above(md) {
+    padding: v.$sp-5 v.$sp-10;
+  }
+}
+
+
+.main-layout__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: v.$sp-3;
+  text-decoration: none;
+  color: var(--clr-text);
+  border-radius: v.$radius-sm;
+  padding: v.$sp-1 v.$sp-2;
+  transition: color var(--transition-fast);
+
+  @include m.focus-ring();
+
+  &:hover {
+    color: var(--clr-primary);
+
+    .main-layout__logo {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.main-layout__logo {
+  width: 38px;
+  height: 38px;
+  border-radius: v.$radius-sm;
+  background: var(--clr-primary);
+  color: var(--clr-primary-contrast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.main-layout__title {
+  font-size: v.$fs-16;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.main-layout__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: v.$sp-3;
+}
+
+.main-layout__theme-btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: v.$sp-2;
+  padding: v.$sp-2 v.$sp-3;
+  border-radius: v.$radius-circle;
+  border: 1px solid var(--clr-border);
+  background: transparent;
+  color: var(--clr-text-muted);
+  font: inherit;
+  font-size: v.$fs-14;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+
+  @include m.focus-ring(var(--clr-focus));
+
+  &:hover {
+    color: var(--clr-primary);
+    border-color: var(--clr-primary);
+    background: var(--clr-primary-glow);
+  }
+}
+
+.main-layout__main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: v.$sp-12 v.$sp-6;
+
+  @include m.respond-above(md) {
+    padding: v.$sp-20 v.$sp-10;
+  }
+}
+

@@ -37,6 +37,8 @@ yarn-error.log
 testem.log
 /typings
 __screenshots__/
+/GEMIINI.md
+/rules.md
 
 # System files
 .DS_Store

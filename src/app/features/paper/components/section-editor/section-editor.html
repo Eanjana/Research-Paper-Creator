@@ -1,0 +1,56 @@
+<section class="section-editor" [attr.aria-label]="sectionTitle() || 'Section editor'">
+  <header class="section-editor__header">
+    <div class="section-editor__heading">
+      <h2 class="section-editor__title">{{ sectionTitle() }}</h2>
+      @if (sectionDescription()) {
+        <p class="section-editor__description">{{ sectionDescription() }}</p>
+      }
+    </div>
+  </header>
+
+  <div class="section-editor__field">
+    <label class="section-editor__label" [attr.for]="'section-' + sectionTitle()">
+      {{ sectionTitle() }}
+    </label>
+    <textarea
+      #textarea
+      class="section-editor__textarea"
+      [id]="'section-' + sectionTitle()"
+      [attr.aria-label]="sectionTitle()"
+      placeholder="Write clearly, use academic tone, and support claims with evidence. Use short paragraphs for readability."
+      [ngModel]="value()"
+      (ngModelChange)="onValueChange($event)"
+    ></textarea>
+
+    <div class="section-editor__footer" aria-label="Word count and guidance">
+      <div
+        class="section-editor__count"
+        [class.section-editor__count--ok]="countTone() === 'ok'"
+        [class.section-editor__count--near]="countTone() === 'near'"
+        [class.section-editor__count--over]="countTone() === 'over'"
+        aria-live="polite"
+      >
+        {{ wordCount() }} words
+        @if (maxWords() > 0) {
+          <span class="section-editor__count-range">
+            (max {{ maxWords() }})
+          </span>
+        }
+      </div>
+
+      <div class="section-editor__warnings" aria-live="polite">
+        @if (belowMin()) {
+          <p class="section-editor__warning section-editor__warning--min">
+            Minimum {{ minWords() }} words recommended.
+          </p>
+        }
+        @if (overLimit()) {
+          <p class="section-editor__warning section-editor__warning--max">
+            You are over the limit (max {{ maxWords() }} words).
+          </p>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+

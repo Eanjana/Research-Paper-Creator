@@ -1,0 +1,112 @@
+@use '../helpers/mixins' as m;
+@use '../helpers/variables' as v;
+
+.btn {
+  @include m.flex-center(row, v.$sp-2);
+  min-height: 40px;
+  padding: v.$sp-2 v.$sp-4;
+  border-radius: v.$radius-sm;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: v.$fs-14;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform 90ms ease;
+
+  @include m.focus-ring(var(--clr-focus));
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0);
+    transition: background var(--transition-fast);
+    border-radius: inherit;
+  }
+
+  &:hover::after {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    pointer-events: none;
+  }
+
+  /* Primary – tight solid color */
+  &--primary {
+    background: var(--clr-primary);
+    color: var(--clr-primary-contrast);
+    border-color: transparent;
+
+    &:hover {
+      background: var(--clr-primary-hover);
+    }
+  }
+
+  /* Secondary – accent */
+  &--secondary {
+    background: var(--clr-accent);
+    color: var(--clr-accent-contrast);
+    border-color: transparent;
+
+    &:hover {
+      background: var(--clr-accent-hover);
+    }
+  }
+
+  /* Ghost – outlined */
+  &--ghost {
+    background: transparent;
+    border-color: var(--clr-border);
+    color: var(--clr-text-muted);
+
+    &:hover {
+      border-color: var(--clr-primary);
+      color: var(--clr-primary);
+      background: rgba(0, 0, 0, 0.03);
+    }
+  }
+
+  /* Danger */
+  &--danger {
+    background: var(--clr-danger);
+    color: #ffffff;
+    border-color: transparent;
+
+    &:hover {
+      background: var(--clr-danger-hover);
+    }
+  }
+
+  /* Success */
+  &--success {
+    background: var(--clr-success);
+    color: #ffffff;
+    border-color: transparent;
+  }
+
+  /* Icon-only */
+  &--icon {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: v.$radius-pill;
+    min-height: 40px;
+  }
+}

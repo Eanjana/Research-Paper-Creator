@@ -1,0 +1,18 @@
+@use '../../../../../assets/scss/helpers/variables' as v;
+
+.word-counter {
+  display: block;
+}
+
+.word-counter__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: v.$sp-3;
+}
+
+.word-counter__counts {
+  color: var(--clr-text-muted);
+  font-size: v.$fs-14;
+}
+

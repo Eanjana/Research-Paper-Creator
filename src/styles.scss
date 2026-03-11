@@ -1,1 +1,26 @@
-/* You can add global styles to this file, and also import other style files */
+@use './assets/scss/helpers/variables';
+@use './assets/scss/helpers/mixins';
+@use './assets/scss/helpers/typography';
+@use './assets/scss/helpers/animations';
+
+@use './assets/scss/themes/themes';
+
+@use './assets/scss/atoms/button';
+@use './assets/scss/atoms/stepper';
+@use './assets/scss/atoms/badge';
+
+html {
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--font-ui);
+}
+
+body {
+  margin: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

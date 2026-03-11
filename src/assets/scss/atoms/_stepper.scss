@@ -1,0 +1,60 @@
+@use '../helpers/mixins' as m;
+@use '../helpers/variables' as v;
+
+.stepper {
+  display: grid;
+  gap: v.$sp-3;
+
+  &__bar {
+    position: relative;
+    height: 6px;
+    border-radius: v.$radius-pill;
+    background: var(--clr-divider);
+    overflow: hidden;
+  }
+
+  &__progress {
+    height: 100%;
+    width: 0%;
+    background: var(--clr-primary);
+    border-radius: v.$radius-pill;
+    transition: width 200ms ease;
+  }
+
+  &__dots {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: v.$sp-2;
+  }
+
+  &__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: v.$radius-pill;
+    background: var(--clr-divider);
+    border: 1px solid var(--clr-border);
+
+    &--active {
+      background: var(--clr-primary);
+      border-color: transparent;
+      box-shadow: 0 0 0 4px rgba(92, 107, 192, 0.18);
+    }
+
+    &--done {
+      background: var(--clr-success);
+      border-color: transparent;
+    }
+  }
+
+  &__btn {
+    background: transparent;
+    border: 0;
+    padding: v.$sp-2;
+    border-radius: v.$radius-sm;
+    cursor: pointer;
+    color: var(--clr-text);
+    @include m.focus-ring();
+  }
+}
+

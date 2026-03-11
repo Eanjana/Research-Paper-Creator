@@ -1,0 +1,17 @@
+<section class="word-counter" aria-label="Text statistics">
+  <div class="word-counter__row" aria-label="Counts">
+    <span class="word-counter__counts">
+      {{ wordCount() }} words | {{ charCount() | number }} characters
+    </span>
+    <span
+      class="badge"
+      [class.badge--word-ok]="status() === 'good'"
+      [class.badge--word-warn]="status() === 'too-short'"
+      [class.badge--word-bad]="status() === 'over-limit'"
+      [attr.aria-label]="'Status: ' + statusLabel()"
+    >
+      {{ statusLabel() }}
+    </span>
+  </div>
+</section>
+

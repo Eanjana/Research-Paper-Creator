@@ -1,0 +1,192 @@
+<section class="reference-manager" aria-label="Reference manager">
+  <header class="reference-manager__header">
+    <div class="reference-manager__heading">
+      <h2 class="reference-manager__title">References</h2>
+      <p class="reference-manager__subtitle">Add and manage sources. Citations are auto-formatted in APA style.</p>
+    </div>
+  </header>
+
+  <form class="reference-manager__form" [formGroup]="addForm" (ngSubmit)="addReference()" aria-label="Add reference">
+    <div class="reference-manager__grid">
+      <div class="reference-manager__field">
+        <label class="reference-manager__label" for="ref-authors">Authors</label>
+        <input
+          id="ref-authors"
+          class="reference-manager__input"
+          type="text"
+          formControlName="authors"
+          placeholder="e.g., Smith, J., & Lee, K."
+          aria-label="Reference authors"
+        />
+        @if (addAuthorsCtrl.touched && addAuthorsCtrl.invalid) {
+          <p class="reference-manager__error" aria-live="polite">Authors are required.</p>
+        }
+      </div>
+
+      <div class="reference-manager__field">
+        <label class="reference-manager__label" for="ref-title">Title</label>
+        <input
+          id="ref-title"
+          class="reference-manager__input"
+          type="text"
+          formControlName="title"
+          placeholder="Article or paper title"
+          aria-label="Reference title"
+        />
+        @if (addTitleCtrl.touched && addTitleCtrl.invalid) {
+          <p class="reference-manager__error" aria-live="polite">Title is required.</p>
+        }
+      </div>
+
+      <div class="reference-manager__field">
+        <label class="reference-manager__label" for="ref-journal">Journal</label>
+        <input
+          id="ref-journal"
+          class="reference-manager__input"
+          type="text"
+          formControlName="journal"
+          placeholder="Journal / venue"
+          aria-label="Reference journal"
+        />
+        @if (addJournalCtrl.touched && addJournalCtrl.invalid) {
+          <p class="reference-manager__error" aria-live="polite">Journal is required.</p>
+        }
+      </div>
+
+      <div class="reference-manager__field">
+        <label class="reference-manager__label" for="ref-year">Year</label>
+        <input
+          id="ref-year"
+          class="reference-manager__input"
+          type="number"
+          formControlName="year"
+          placeholder="2026"
+          aria-label="Reference year"
+        />
+        @if (addYearCtrl.touched && addYearCtrl.invalid) {
+          <p class="reference-manager__error" aria-live="polite">Valid year is required.</p>
+        }
+      </div>
+
+      <div class="reference-manager__field reference-manager__field--full">
+        <label class="reference-manager__label" for="ref-url">URL (optional)</label>
+        <input
+          id="ref-url"
+          class="reference-manager__input"
+          type="url"
+          formControlName="url"
+          placeholder="https://..."
+          aria-label="Reference URL"
+        />
+      </div>
+    </div>
+
+    <div class="reference-manager__form-actions">
+      <button type="submit" class="btn btn--primary" aria-label="Add reference">Add reference</button>
+    </div>
+  </form>
+
+  <section class="reference-manager__list" aria-label="Reference list" role="list">
+    @if (list().length === 0) {
+      <p class="reference-manager__empty" aria-live="polite">No references added yet</p>
+    } @else {
+      @for (item of list(); track item.ref.id) {
+        <article class="reference-manager__item" role="listitem">
+          <header class="reference-manager__item-header">
+            <button
+              type="button"
+              class="reference-manager__expand"
+              (click)="startEdit(item.ref)"
+              [attr.aria-label]="'Edit reference ' + item.index"
+              [attr.aria-expanded]="expandedId() === item.ref.id"
+            >
+              <span class="reference-manager__index" aria-hidden="true">[{{ item.index }}]</span>
+              <span class="reference-manager__citation">{{ item.ref.citationText }}</span>
+            </button>
+
+            <button
+              type="button"
+              class="btn btn--ghost btn--icon"
+              (click)="deleteReference(item.ref.id)"
+              [attr.aria-label]="'Delete reference ' + item.index"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          </header>
+
+          @if (expandedId() === item.ref.id) {
+            <form
+              class="reference-manager__edit"
+              [formGroup]="editForm"
+              (ngSubmit)="saveEdit()"
+              aria-label="Edit reference"
+            >
+              <div class="reference-manager__grid">
+                <div class="reference-manager__field">
+                  <label class="reference-manager__label" for="edit-authors">Authors</label>
+                  <input
+                    id="edit-authors"
+                    class="reference-manager__input"
+                    type="text"
+                    formControlName="authors"
+                    aria-label="Edit authors"
+                  />
+                </div>
+                <div class="reference-manager__field">
+                  <label class="reference-manager__label" for="edit-title">Title</label>
+                  <input
+                    id="edit-title"
+                    class="reference-manager__input"
+                    type="text"
+                    formControlName="title"
+                    aria-label="Edit title"
+                  />
+                </div>
+                <div class="reference-manager__field">
+                  <label class="reference-manager__label" for="edit-journal">Journal</label>
+                  <input
+                    id="edit-journal"
+                    class="reference-manager__input"
+                    type="text"
+                    formControlName="journal"
+                    aria-label="Edit journal"
+                  />
+                </div>
+                <div class="reference-manager__field">
+                  <label class="reference-manager__label" for="edit-year">Year</label>
+                  <input
+                    id="edit-year"
+                    class="reference-manager__input"
+                    type="number"
+                    formControlName="year"
+                    aria-label="Edit year"
+                  />
+                </div>
+                <div class="reference-manager__field reference-manager__field--full">
+                  <label class="reference-manager__label" for="edit-url">URL (optional)</label>
+                  <input
+                    id="edit-url"
+                    class="reference-manager__input"
+                    type="url"
+                    formControlName="url"
+                    aria-label="Edit URL"
+                  />
+                </div>
+              </div>
+
+              <div class="reference-manager__edit-actions" aria-label="Edit reference actions">
+                <button type="button" class="btn btn--ghost" (click)="cancelEdit()" aria-label="Cancel editing">
+                  Cancel
+                </button>
+                <button type="submit" class="btn btn--secondary" aria-label="Save reference">
+                  Save
+                </button>
+              </div>
+            </form>
+          }
+        </article>
+      }
+    }
+  </section>
+</section>
+

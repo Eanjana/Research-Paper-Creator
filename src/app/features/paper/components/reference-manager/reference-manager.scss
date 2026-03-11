@@ -1,0 +1,129 @@
+@use '../../../../../assets/scss/helpers/mixins' as m;
+@use '../../../../../assets/scss/helpers/variables' as v;
+
+.reference-manager {
+  @include m.card-base;
+  padding: v.$sp-5;
+  display: grid;
+  gap: v.$sp-5;
+}
+
+.reference-manager__title {
+  margin: 0;
+  font-size: v.$fs-20;
+}
+
+.reference-manager__subtitle {
+  margin: v.$sp-2 0 0 0;
+  color: var(--clr-text-muted);
+}
+
+.reference-manager__form {
+  display: grid;
+  gap: v.$sp-4;
+}
+
+.reference-manager__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$sp-3;
+}
+
+@include m.respond-above(md) {
+  .reference-manager__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.reference-manager__field--full {
+  @include m.respond-above(md) {
+    grid-column: 1 / -1;
+  }
+}
+
+.reference-manager__field {
+  display: grid;
+  gap: v.$sp-1;
+}
+
+.reference-manager__label {
+  @include m.label-caps;
+}
+
+.reference-manager__input {
+  @include m.input-base;
+}
+
+.reference-manager__error {
+  margin: 0;
+  font-size: v.$fs-12;
+  color: var(--clr-danger);
+}
+
+
+.reference-manager__form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.reference-manager__list {
+  display: grid;
+  gap: v.$sp-3;
+}
+
+.reference-manager__empty {
+  margin: 0;
+  color: var(--clr-text-muted);
+}
+
+.reference-manager__item {
+  border: 1px solid var(--clr-border);
+  border-radius: v.$radius-md;
+  background: var(--clr-surface);
+  padding: v.$sp-3;
+}
+
+.reference-manager__item-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: v.$sp-2;
+  align-items: start;
+}
+
+.reference-manager__expand {
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: v.$sp-2;
+  border-radius: v.$radius-sm;
+  cursor: pointer;
+  color: var(--clr-text);
+  display: inline-flex;
+  gap: v.$sp-2;
+  @include m.focus-ring();
+}
+
+.reference-manager__index {
+  color: var(--clr-text-muted);
+  font-weight: 700;
+}
+
+.reference-manager__citation {
+  color: var(--clr-text);
+}
+
+.reference-manager__edit {
+  margin-top: v.$sp-3;
+  padding-top: v.$sp-3;
+  border-top: 1px solid var(--clr-divider);
+  display: grid;
+  gap: v.$sp-3;
+  animation: slide-right 180ms ease;
+}
+
+.reference-manager__edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: v.$sp-2;
+}
+

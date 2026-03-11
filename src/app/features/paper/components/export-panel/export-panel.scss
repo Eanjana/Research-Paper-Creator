@@ -1,0 +1,67 @@
+@use '../../../../../assets/scss/helpers/mixins' as m;
+@use '../../../../../assets/scss/helpers/variables' as v;
+
+.export-panel {
+  @include m.card-base;
+  padding: v.$sp-6;
+  display: grid;
+  gap: v.$sp-5;
+  background: var(--gradient-card);
+}
+
+.export-panel__header {
+  display: grid;
+  gap: v.$sp-1;
+}
+
+.export-panel__title {
+  margin: 0;
+  font-size: v.$fs-24;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.export-panel__subtitle {
+  margin: 0;
+  color: var(--clr-text-muted);
+  font-size: v.$fs-14;
+}
+
+.export-panel__actions {
+  display: flex;
+  flex-direction: column;
+  gap: v.$sp-3;
+}
+
+@include m.respond-above(md) {
+  .export-panel__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+
+    .btn {
+      flex: 1;
+      min-width: 200px;
+    }
+  }
+}
+
+.export-panel__icon {
+  margin-right: v.$sp-1;
+}
+
+.export-panel__spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: v.$radius-pill;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: rgba(255, 255, 255, 0.95);
+  animation: export-panel-spin 700ms linear infinite;
+  margin-right: v.$sp-2;
+}
+
+@keyframes export-panel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
